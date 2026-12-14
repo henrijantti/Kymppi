@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kymppitreeni</title>
+<meta name="claude:search" content="Perheen 10 minuutin kehonpainotreeni puhelimeen. Jokaisella on oma profiili, päivän treeni ajastimella ja suomenkielisellä ääniohjauksella, päiväputki ja jokeripäivä, XP-tasot, merkit, kehittyvä urheilijahahmo, kuukausitestit ja lauantain perhehaaste. Muistuttaa pelillistettyä treeniajastinta tai kuntosovellusta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#121316,#f1f2f4);--mute:light-dark(#5b5e66,#a6aab3);--line:light-dark(#e3e4e8,#2a2c31);--card:light-dark(#f2f3f5,#1a1c20);--pc:#1f5bff;--gold:#f5b800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:30px}h3{font-size:22px;margin-bottom:6px}
+p{margin:6px 0}
+a{color:inherit}
+button{font:inherit;font-weight:700;cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:10px 16px;background:var(--card);color:var(--ink)}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--pc);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.note{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--pc);color:#fff}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:48px}
+.brand{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:800}
+.sw{font-size:14px;font-weight:600;padding:12px 0}
+.hero{background:var(--pc);color:#fff;padding:4px 0 18px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.hero h1{font-size:48px}
+.sub{opacity:.9;margin:2px 0}
+.lv{font-weight:700;margin:2px 0 10px}
+.streak{display:flex;gap:10px;align-items:center}
+.streak b{font-size:34px;display:block}
+.streak span,.streak small{display:block;font-size:14px;opacity:.9}
+.hfig{color:#fff;margin-right:-8px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.day{text-align:center;padding:6px 0;border-radius:10px;background:rgba(255,255,255,.16);font-size:13px;font-weight:600}
+.day b{display:block;font-size:16px;min-height:22px}
+.day.ok{background:#fff;color:var(--pc)}
+.day.jk{background:rgba(255,255,255,.4)}
+.day.miss{opacity:.55}
+.day.now{outline:2px solid #fff;outline-offset:-2px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line);justify-content:center}
+.tabs button{flex:none;padding:8px 18px}
+.tabs button[aria-current=true]{background:var(--pc);color:#fff}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:14px 0}
+.eye{color:var(--mute);font-size:14px;margin:0 0 2px}
+.go{width:100%;background:var(--pc);color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:800;min-height:62px;margin-top:12px}
+.done{font-weight:700;color:var(--pc)}
+.li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}
+.li i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;grid-row:span 2}
+.li span{color:var(--mute);font-size:14px}
+.tag{display:inline-block;background:var(--pc);color:#fff;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:2px}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--pc);border-radius:6px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--bg);border-radius:12px;padding:10px 12px}
+.stat b{font-family:"Barlow Condensed",sans-serif;font-size:30px;display:block;line-height:1.1}
+.stat span{font-size:13px;color:var(--mute)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.bd{text-align:center;font-size:13px;line-height:1.25}
+.bd.off{opacity:.45}
+.bd small{display:block;color:var(--mute);font-size:12px}
+.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;font-size:14px}
+.gear div{background:var(--bg);border-radius:10px;padding:6px 10px}
+.gear .off{color:var(--mute)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:6px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.tr small{color:var(--mute);display:block}
+.tr button{grid-column:1/-1}
+.hist{font-size:14px}
+.hb{display:grid;grid-template-columns:70px minmax(0,1fr) 54px;gap:8px;align-items:center;margin:3px 0}
+.hb div{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.hb div i{display:block;height:100%;background:var(--pc)}
+.card button:not(.go){background:var(--bg);border:1px solid var(--line)}
+.pri{background:var(--pc);color:#fff}
+.wide{width:100%}
+.lab{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.stand{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0}
+.stand b{font-family:"Barlow Condensed",sans-serif;font-size:22px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;z-index:90;max-width:90vw}
+.pick{background:#121316;color:#fff;padding:28px 0 20px}
+.pick h1{font-size:52px}
+.pcard{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;background:var(--pc);color:#fff;border-radius:18px;padding:16px 8px 4px 18px;margin:14px 0;text-decoration:none}
+.pcard h2{font-size:40px}
+.pcard p{margin:2px 0}
+.warn{background:#ffe7a8;color:#3a2a00;border-radius:12px;padding:10px 14px;font-size:14px}
+</style>
+<div id="app"><section class="pick"><div class="wrap"><h1>Kymppitreeni</h1><p>Ladataan…</p></div></section></div>
+<div id="layer"></div>
+
+<style>
+.run{position:fixed;inset:0;z-index:50;background:var(--pc);color:#fff;display:flex;flex-direction:column;padding:16px;transition:background .3s}
+.run.rest{background:#17191e}
+.rtop{display:flex;justify-content:space-between;font-weight:700;font-size:17px}
+.rbar{height:8px;background:rgba(255,255,255,.25);border-radius:4px;margin:10px 0;overflow:hidden}
+.rbar i{display:block;height:100%;width:0;background:#fff}
+.rmid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px}
+#rname{font-size:clamp(34px,9vw,60px)}
+#rcue{opacity:.9;max-width:30em}
+#rsec{font-size:clamp(110px,34vw,200px);font-variant-numeric:tabular-nums}
+#rnext{text-align:center;opacity:.9;min-height:24px;margin-bottom:10px}
+.arrow{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;min-height:64px;display:flex;align-items:center;gap:10px}
+.arrow svg{width:64px;height:64px}
+.rbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rbtns button,.cb button{background:rgba(255,255,255,.2);color:#fff}
+.cb{display:grid;gap:10px;width:100%;max-width:360px}
+.cb input{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4);text-align:center;font-size:24px}
+.cb .w{background:#fff;color:#111}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.ovb{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
+.ovb .big{font-size:80px;margin:10px 0}
+.ovb button{width:100%;margin-top:8px}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app'),layer=$('#layer');
+
+const P={
+ oliver:{name:'Oliver',sport:'Jääkiekkomaalivahti',col:'#1f5bff',g:'goalie',hair:'#6b4423'},
+ oskar:{name:'Oskar',sport:'Jalkapalloilija',col:'#0b8a42',g:'football',hair:'#c99a3e'},
+ henri:{name:'Henri',sport:'Liikkuvuus ja kestävyys',col:'#d9480f',g:'runner',hair:'#3b2a1e'}
+};
+const IDS=['oliver','oskar','henri'];
+const DN=['Sunnuntai','Maanantai','Tiistai','Keskiviikko','Torstai','Perjantai','Lauantai'];
+const SD=['Su','Ma','Ti','Ke','To','Pe','La'];
+const MN=['tammikuu','helmikuu','maaliskuu','huhtikuu','toukokuu','kesäkuu','heinäkuu','elokuu','syyskuu','lokakuu','marraskuu','joulukuu'];
+const TH=['Venyttely','Voima','Nopeus ja reaktio','Liikkuvuus','Hypyt ja räjähtävyys','Keskivartalo','Perhehaaste'];
+const THH=['Venyttely','Kestävyysvoima','Rytmi ja reaktio','Liikkuvuus','Kevyt elastisuus','Keskivartalon hallinta','Perhehaaste'];
+
+/* Liikkeet: [versio1, versio2, versio3, ohje, reaktio] */
+const MV={
+oliver:{
+1:[["Kyykky","Kyykky 3 s alas","Hyppykyykky","Paino kantapäillä, polvet varpaiden suuntaan"],
+["Polvipunnerrus","Punnerrus","Punnerrus, kädet irti pohjalla","Vartalo suorana kuin lankku"],
+["Maalivahtiasennon pito","Maalivahtiasento ja sivuaskeleet","Matala maalivahtiasento ja torjuntaliikkeet","Leveä asento, polvet koukussa, kädet edessä"],
+["Sivuaskelkyykky","Sivuaskelkyykky 3 s alas","Kasakkakyykky","Toinen jalka suorana, lantio taakse"],
+["Lonkan nosto","Lonkan nosto yhdellä jalalla","Yhden jalan lonkan nosto 3 s pidolla","Purista pakarat yläasennossa"]],
+2:[["Nopeat jalat","Nopeat jalat ja kääntö","Nopeat jalat, maahan ja ylös","Pienet nopeat askeleet päkiöillä"],
+["Sivuloikka T-push-tyyliin","Sivuloikka ja pysähdys","Pitkä sivuloikka ja 1 s pito","Työnnä ulkojalalla, pysy matalana"],
+["Butterfly-pudotus ja nousu","Butterfly-pudotus, nousu ja sivuaskel","Butterfly-pudotus ja nopea nousu","Pehmeällä alustalla, nouse heti perusasentoon"],
+["Reaktio: sivuaskel nuolen suuntaan","Reaktio: sivuloikka nuolen suuntaan","Reaktio: butterfly nuolen puolelle","Katso ruutua ja liiku heti nuolen suuntaan",1],
+["Vuorikiipeilijä","Nopea vuorikiipeilijä","Vuorikiipeilijä ristiin","Lantio alhaalla, polvet rintaan"]],
+3:[["Perhonen-venytys","Perhonen ja eteentaivutus","Sammakkovenytys","Polvet kohti lattiaa, selkä suorana"],
+["90/90-istunta","90/90-vaihdot ilman käsiä","90/90-vaihdot ja nousu polvelle","Molemmat polvet 90 asteessa, vaihda puolta rauhassa"],
+["Lonkankoukistajan venytys","Lonkankoukistaja ja käsi ylös","Lonkankoukistaja ja kierto","Purista takajalan pakaraa, vaihda puolta välissä"],
+["Syvä kyykkypito","Syvä kyykky ja käden kierto ylös","Syvä kyykky ja painonsiirto sivulle","Kantapäät maassa, kyynärpäät polvien välissä"],
+["Nilkka polvi seinään","Nilkka polvi seinään 3 s pidolla","Kyykky varpailla","Polvi eteen varpaiden yli, kantapää maassa"]],
+4:[["Sivuhypyt viivan yli","Sivuhypyt yhdellä jalalla","Pitkät sivuhypyt ja pysähdys","Pehmeä alastulo päkiöille"],
+["Kyykkyhyppy","Kyykkyhyppy ja pito","Kyykkyhyppy ja puolikierros","Laskeudu pehmeästi, polvet eivät painu sisään"],
+["Luistelijahyppy","Luistelijahyppy ja pito","Pitkä luistelijahyppy","Työnnä sivulle kuin luistimella"],
+["Pohjehypyt","Pohjehypyt eteen ja taakse","Pohjehypyt yhdellä jalalla","Nopeat kevyet kontaktit"],
+["Haarahyppy","Tähtihyppy","Burpee ja hyppy","Räjähdä ylös, laskeudu hallitusti"]],
+5:[["Lankku","Lankku ja jalan nosto","Lankku ja käden kurotus","Vartalo suorana, vatsa tiukkana"],
+["Kylkilankku polvilla","Kylkilankku","Kylkilankku ja lantion nosto","Vaihda puolta puolivälissä"],
+["Kuollut kuoriainen","Hidas kuollut kuoriainen","Kuollut kuoriainen suorin jaloin","Alaselkä kiinni lattiassa"],
+["Karhupito","Karhupito ja olkapään kosketus","Karhuryömintä sivulle","Polvet pari senttiä irti lattiasta"],
+["Superman-pito","Superman ja uintiliike","Superman 5 s pidoilla","Katse lattiaan, nosta kädet ja jalat"]]},
+oskar:{
+1:[["Kyykky","Kyykky 3 s alas","Hyppykyykky","Paino kantapäillä, polvet varpaiden suuntaan"],
+["Polvipunnerrus","Punnerrus","Punnerrus 3 s alas","Vartalo suorana kuin lankku"],
+["Askelkyykky vuorojaloin","Askelkyykky taakse ja polvennosto","Bulgarialainen kyykky sohvaa vasten","Etupolvi varpaiden linjassa"],
+["Lonkan nosto","Lonkan nosto yhdellä jalalla","Yhden jalan lonkan nosto 3 s pidolla","Purista pakarat yläasennossa"],
+["Yhden jalan kurotus eteen","Yhden jalan kurotus ja polvennosto","Hidas yhden jalan kurotus","Selkä suorana, vaihda jalkaa puolivälissä"]],
+2:[["Nopeat jalat","Nopeat jalat ja kääntö","Nopeat jalat ja sprinttilähtö","Pienet nopeat askeleet päkiöillä"],
+["Polvennostojuoksu","Nopea polvennostojuoksu","Polvennostot ja kantapäät pakaraan","Kädet mukana juoksuliikkeessä"],
+["Reaktio: askel nuolen suuntaan","Reaktio: loikka nuolen suuntaan","Reaktio: loikka ja lattian kosketus","Katso ruutua ja liiku heti nuolen suuntaan",1],
+["Tikasaskeleet viivalla","Nopeat tikasaskeleet","Tikasaskeleet sivuttain","Sisään, sisään, ulos, ulos kuvitellulla viivalla"],
+["Hyppynaru ilman narua","Hyppynaru vuorojaloin","Hyppynaru sivulta sivulle","Kevyesti päkiöillä"]],
+3:[["Takareisivenytys istuen","Takareisivenytys seisten","Takareisilakaisut","Selkä suorana, kurota rauhassa"],
+["Lonkankoukistajan venytys","Lonkankoukistaja ja käsi ylös","Lonkankoukistaja ja kierto","Purista takajalan pakaraa, vaihda puolta välissä"],
+["Pohjevenytys seinää vasten","Pohjevenytys polvi koukussa","Nilkka polvi seinään","Kantapää pysyy maassa"],
+["Askelvenytys kierrolla","Askelvenytys, kierto ja takareisi","Hidas askelvenytys molemmille puolille","Vaihda puolta puolivälissä"],
+["Jalan heilautus eteen ja taakse","Jalan heilautus sivuille","Lonkkaportti: jalka yli ja ali","Ota tuesta kiinni, vaihda jalkaa välissä"]],
+4:[["Kyykkyhyppy","Kyykkyhyppy ja pito","Kyykkyhyppy ja puolikierros","Laskeudu pehmeästi, polvet eivät painu sisään"],
+["Yhden jalan hyppy eteen ja pito","Yhden jalan hyppy sivulle ja pito","Yhden jalan hyppy kolmeen suuntaan","Pidä 2 s jokaisen alastulon jälkeen"],
+["Luistelijahyppy","Luistelijahyppy ja pito","Pitkä luistelijahyppy","Laskeudu hallitusti yhdelle jalalle"],
+["Pohjehypyt","Pohjehypyt eteen ja taakse","Pohjehypyt yhdellä jalalla","Nopeat kevyet kontaktit"],
+["Askelkyykyn vaihto","Hyppyaskelkyykky","Hyppyaskelkyykky ja polvennosto","Etupolvi varpaiden linjassa"]],
+5:[["Lankku","Lankku ja jalan nosto","Lankku ja käden kurotus","Vartalo suorana, vatsa tiukkana"],
+["Kylkilankku polvilla","Kylkilankku","Kylkilankku ja jalan nosto","Vaihda puolta puolivälissä"],
+["Kuollut kuoriainen","Hidas kuollut kuoriainen","Kuollut kuoriainen suorin jaloin","Alaselkä kiinni lattiassa"],
+["Yhden jalan seisonta","Yhden jalan seisonta silmät kiinni","Yhden jalan seisonta ja kurotukset","Vaihda jalkaa puolivälissä"],
+["Venäläinen kierto jalat maassa","Venäläinen kierto jalat ilmassa","Hidas venäläinen kierto ja pito sivuilla","Kierrä hartioita, ei vain käsiä"]]},
+henri:{
+1:[["Tempokyykky 4 s alas","Tempokyykky ja 2 s pito","Tempokyykky 5 s alas, 5 s ylös","Hidas tempo, tasainen hengitys"],
+["Punnerrus 3 s alas","Punnerrus ja 2 s pito pohjalla","Punnerrus 5 s alas","Kyynärpäät noin 45 asteen kulmaan"],
+["Askelkyykky taakse hitaasti","Askelkyykky taakse ja kierto","Askelkyykky 3 s pidolla","Vaihda jalkaa vuorotellen"],
+["Lonkan nosto yhdellä jalalla","Yhden jalan lonkan nosto 3 s pidolla","Yhden jalan lonkan nosto hartiat sohvaa vasten","Vaihda jalkaa puolivälissä"],
+["Seinäistunta","Seinäistunta ja kantapäännostot","Seinäistunta yhdellä jalalla vuorotellen","Reidet vaakatasossa, selkä seinässä"]],
+2:[["Kevyt hölkkä paikallaan","Hölkkä ja polvennostot","Hölkkä ja kantapäät pakaraan","Rento ylävartalo"],
+["A-kävely","A-skippi paikallaan","Nopea A-skippi","Polvi ylös, jalka alas lantion alle"],
+["Reaktio: askel nuolen suuntaan","Reaktio: sivuloikka nuolen suuntaan","Reaktio: sivuloikka ja lattian kosketus","Katso ruutua ja liiku heti nuolen suuntaan",1],
+["Hyppynaru ilman narua","Hyppynaru vuorojaloin","Hyppynaru sivulta sivulle","Kevyesti päkiöillä"],
+["Juoksun käsiliike","Käsiliike päkiöillä","Käsiliike kyykkypidossa","Kyynärpäät 90 asteessa, kädet taakse"]],
+3:[["Askelvenytys kierrolla","Askelvenytys, kierto ja takareisi","Hidas askelvenytys molemmille puolille","Vaihda puolta puolivälissä"],
+["90/90-istunta","90/90-vaihdot ilman käsiä","90/90-vaihdot ja nousu polvelle","Rauhallinen tahti"],
+["Kissa-kameli","Kissa-kameli ja rintarangan kierto","Alaspäin katsova koira ja pohkeen pumppaus","Liike hengityksen tahdissa"],
+["Syvä kyykkypito","Syvä kyykky ja kierto ylös","Syvä kyykky ja painonsiirto sivulle","Kantapäät maassa"],
+["Nilkka polvi seinään","Pohjevenytys seinää vasten","Kyykky varpailla","Kantapää pysyy maassa"]],
+4:[["Pohjehypyt","Pohjehypyt eteen ja taakse","Pohjehypyt yhdellä jalalla","Lyhyet nopeat kontaktit"],
+["Kevyt kyykkyhyppy","Kyykkyhyppy ja pito","Vauhditon pituushyppy ja pito","Pehmeä alastulo"],
+["Luistelijahyppy","Luistelijahyppy ja pito","Pitkä luistelijahyppy","Laskeudu hallitusti yhdelle jalalle"],
+["Haarahyppy","Saksihyppy","Tähtihyppy","Reipas mutta rento tahti"],
+["Yhden jalan kantapäännostot","Kantapäännostot ja 2 s pito","Hitaat kantapäännostot portaalla","Vaihda jalkaa puolivälissä"]],
+5:[["Lankku","Lankku ja jalan nosto","Lankku ja käden kurotus","Vatsa tiukkana, hengitä"],
+["Kylkilankku","Kylkilankku ja lantion nosto","Kylkilankku ja polvennosto","Vaihda puolta puolivälissä"],
+["Kuollut kuoriainen","Hidas kuollut kuoriainen","Kuollut kuoriainen suorin jaloin","Alaselkä kiinni lattiassa"],
+["Ontto pito polvet koukussa","Ontto pito","Ontto keinunta","Alaselkä lattiassa"],
+["Lintukoira","Lintukoira 3 s pidolla","Lintukoira kyynärpää polveen","Lantio pysyy paikallaan"]]}
+};
+const WARM=[["Hölkkä paikallaan","Kevyesti päkiöillä"],["Haarahypyt","Reipas tahti"],["Käsien pyöritys","Isot ympyrät eteen ja taakse"],["Kyykky ja kurotus ylös","Rauhallinen tahti"],["Polvennostot","Polvi lantion korkeudelle"],["Jalan heilautukset","Ota tuesta kiinni tarvittaessa"],["Sivuaskeleet","Matalana ja nopeasti"],["Lantion pyöritys","Isot ympyrät molempiin suuntiin"]];
+const COOL={
+ oliver:[["Perhonen-venytys","Polvet kohti lattiaa"],["Lonkankoukistajan venytys","Vaihda puolta puolivälissä"],["Sammakkovenytys","Lantio taakse rauhassa"],["Lapsen asento","Hengitä syvään"]],
+ oskar:[["Takareisivenytys","Kurota rauhassa"],["Pohjevenytys seinää vasten","Vaihda jalkaa puolivälissä"],["Lonkankoukistajan venytys","Vaihda puolta puolivälissä"],["Etureisivenytys kylkimakuulla","Vaihda puolta puolivälissä"]],
+ henri:[["Pohjevenytys seinää vasten","Vaihda jalkaa puolivälissä"],["Lonkankoukistajan venytys","Vaihda puolta puolivälissä"],["Lapsen asento","Hengitä syvään"],["Kissa-kameli","Liike hengityksen tahdissa"]]
+};
+const SUN=[["Kissa-kameli","Liike hengityksen tahdissa"],["Lapsen asento","Kädet eteen, hengitä syvään"],["Perhonen-venytys","Polvet kohti lattiaa"],["90/90-istunta","Vaihda puolta puolivälissä"],["Lonkankoukistaja, vasen","Lantio eteen"],["Lonkankoukistaja, oikea","Lantio eteen"],["Takareisivenytys istuen","Kurota rauhassa"],["Syvä kyykkypito","Kantapäät maassa"],["Rintarangan kierto kylkimakuulla","Vaihda puolta puolivälissä"],["Selinmakuu ja syvä hengitys","Hengitä rauhallisesti nenän kautta"]];
+const FIN=[["Karhupito","Polvet irti lattiasta"],["Kyykkyhyppy","Pehmeä alastulo"],["Vuorikiipeilijä","Lantio alhaalla"],["Haarahyppy","Reipas tahti"]];
+const CH=[
+ {id:'lankku',n:'Lankkukisa',u:'s',m:'sw',d:'Kuka pitää lankkua pisimpään? Kello pysähtyy, kun asento pettää.'},
+ {id:'kyykky',n:'Minuutin kyykyt',u:'kpl',m:60,d:'Montako täyttä kyykkyä ehdit minuutissa?'},
+ {id:'seina',n:'Seinäistuntakisa',u:'s',m:'sw',d:'Selkä seinää vasten, reidet vaakatasossa. Kuka kestää pisimpään?'},
+ {id:'haara',n:'Minuutin haarahypyt',u:'kpl',m:60,d:'Montako haarahyppyä ehdit minuutissa?'}
+];
+const TESTS=[["lankku","Lankku","s","sw"],["punn","Punnerrukset 60 s","kpl",60],["kyykky","Kyykyt 60 s","kpl",60],["pituus","Vauhditon pituushyppy","cm",0]];
+const TX={oliver:["sivu","Sivuloikat 30 s","kpl",30],oskar:["tasap","Yhden jalan seisonta silmät kiinni","s","sw"],henri:["seina","Seinäistunta","s","sw"]};
+const LV=[0,100,250,450,700,1000,1400,1900];
+const LN=['Aloittelija','Harjoittelija','Treenaaja','Kova treenaaja','Kilpailija','Tähti','Mestari','Legenda'];
+const GEAR={
+ goalie:[,,'Maila','Maalivahtimaski','Patjat','Räpylä ja kilpi','Kultainen maski','Tähtiloisto','Pokaali'],
+ football:[,,'Pallo','Nappikset','Pelipaita','Kapteeninnauha','Kultaiset nappikset','Tähtiloisto','Pokaali'],
+ runner:[,,'Juoksukengät','Urheilukello','Numerolappu','Pipo','Mitali','Tähtiloisto','Pokaali']
+};
+const BD=[
+ ['eka','Ensimmäinen treeni','Tee ensimmäinen treeni','1',0,s=>s.n>=1],
+ ['p3','Kolmen putki','3 päivän putki','3',1,s=>s.best>=3],
+ ['p7','Viikon putki','7 päivän putki','7',1,s=>s.best>=7],
+ ['p14','Kahden viikon putki','14 päivän putki','14',1,s=>s.best>=14],
+ ['p30','Kuukauden putki','30 päivän putki','30',1,s=>s.best>=30],
+ ['t10','10 treeniä','Tee 10 treeniä','10',0,s=>s.n>=10],
+ ['t25','25 treeniä','Tee 25 treeniä','25',0,s=>s.n>=25],
+ ['t50','50 treeniä','Tee 50 treeniä','50',0,s=>s.n>=50],
+ ['t100','100 treeniä','Tee 100 treeniä','100',0,s=>s.n>=100],
+ ['viikko','Täysi viikko','Treeni joka päivä maanantaista lauantaihin','MA-LA',0,s=>s.full],
+ ['testi','Testattu','Tee ensimmäinen kuukausitesti','T',0,s=>s.tests>=1],
+ ['pb','Ennätys','Paranna jotain testitulosta','PB',0,s=>s.pb],
+ ['la4','Lauantaisoturi','Tee 4 perhehaastetta','LA',0,s=>s.ch>=4],
+ ['aamu','Aamuvirkku','Treeni ennen kahdeksaa aamulla','AM',0,s=>s.early],
+ ['taso5','Tähtitaso','Saavuta taso 5','5',0,s=>s.lvl>=5]
+];
+
+/* Päivämäärät */
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseK=k=>{const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const monday=d=>addD(d,-((d.getDay()+6)%7));
+const EPOCH=new Date(2026,11,14);
+const daysSince=d=>Math.round((d-EPOCH)/864e5);
+const jakso=d=>Math.max(0,Math.floor(daysSince(d)/28));
+const weekIn=d=>{const x=Math.max(0,daysSince(d));return Math.floor((x%28)/7)+1};
+const nextJakso=d=>addD(EPOCH,(jakso(d)+1)*28);
+const mkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
+const fmtD=d=>d.getDate()+'.'+(d.getMonth()+1)+'.';
+const chFor=d=>CH[((Math.floor(daysSince(d)/7))%4+4)%4];
+
+/* Tallennus */
+const K='kymppi-v1-',mem={};
+let canStore=true;
+try{localStorage.setItem(K+'t','1');localStorage.removeItem(K+'t')}catch(e){canStore=false}
+const DEF=()=>({v:1,done:{},xp:0,badges:{},tests:{},ch:{},pb:false,set:{voice:true,beep:true,lvl:'auto'}});
+function load(pid){let o=null;try{o=JSON.parse(localStorage.getItem(K+pid)||'null')}catch(e){}o=o||mem[pid];const d=DEF();return o?{...d,...o,set:{...d.set,...(o.set||{})}}:d}
+function save(pid,st){mem[pid]=st;try{localStorage.setItem(K+pid,JSON.stringify(st))}catch(e){}}
+const FDEF=()=>({goal:30,reward:'',start:'',tog:{},res:{},k:{oliver:1.25,oskar:1.5,henri:1}});
+function loadF(){let o=null;try{o=JSON.parse(localStorage.getItem(K+'perhe')||'null')}catch(e){}o=o||mem.perhe;const d=FDEF();return o?{...d,...o,k:{...d.k,...(o.k||{})}}:d}
+function saveF(f){mem.perhe=f;try{localStorage.setItem(K+'perhe',JSON.stringify(f))}catch(e){}}
+
+/* Putki, tasot, merkit */
+function streak(done){
+ const ks=Object.keys(done).sort();if(!ks.length)return{cur:0,jok:{}};
+ const first=parseK(ks[0]);let d=today();const jok={};let cur=0;
+ if(!done[key(d)])d=addD(d,-1);
+ while(d>=first){const k=key(d);
+  if(done[k])cur++;
+  else if(d.getDay()!==0){const w=key(monday(d));if(jok[w])break;jok[w]=k}
+  d=addD(d,-1)}
+ return{cur,jok};
+}
+function bestStreak(done){
+ const ks=Object.keys(done).sort();if(!ks.length)return 0;
+ let d=parseK(ks[0]),end=today(),run=0,b=0;const used={};
+ while(d<=end){const k=key(d);
+  if(done[k]){run++;b=Math.max(b,run)}
+  else if(d.getDay()!==0&&+d!==+end){const w=key(monday(d));if(used[w])run=0;else used[w]=1}
+  d=addD(d,1)}
+ return Math.max(b,streak(done).cur);
+}
+function fullWeek(done){for(const k of Object.keys(done)){const m=monday(parseK(k));let ok=true;for(let i=0;i<6;i++)if(!done[key(addD(m,i))]){ok=false;break}if(ok)return true}return false}
+function lvlOf(xp){let l=1;LV.forEach((t,i)=>{if(xp>=t)l=i+1});return l}
+function stats(st){return{n:Object.keys(st.done).length,best:bestStreak(st.done),full:fullWeek(st.done),tests:Object.keys(st.tests).length,pb:!!st.pb,ch:Object.keys(st.ch).length,early:Object.values(st.done).some(x=>x&&x.h<8),lvl:lvlOf(st.xp)}}
+function awardBadges(st,out){for(let r=0;r<3;r++){const s=stats(st);let got=false;BD.forEach(b=>{if(!st.badges[b[0]]&&b[5](s)){st.badges[b[0]]=key(today());st.xp+=15;out.push(['Merkki: '+b[1],15]);got=true}});if(!got)break}}
+function vers(st){const s=st.set.lvl;if(s!=='auto')return +s;const l=lvlOf(st.xp);return l>=5?3:l>=3?2:1}
+function bestCh(st,id){let b=null;Object.values(st.ch).forEach(c=>{if(c&&c.id===id&&(b===null||c.v>b))b=c.v});return b}
+
+/* Treenin rakenne */
+function plan(pid,d){
+ const st=load(pid),wd=d.getDay(),ds=daysSince(d),s=((ds%8)+8)%8;
+ const warm=[0,1,3,5].map(i=>WARM[(s+i)%8]).map(([n,c])=>({t:'warm',n,c,d:30}));
+ const cp=COOL[pid];const cool=[cp[s%4],cp[(s+1)%4]].map(([n,c])=>({t:'cool',n,c,d:30}));
+ if(wd===0)return{kind:'sun',list:SUN,parts:[{segs:SUN.map(([n,c])=>({t:'str',n,c,d:60}))}]};
+ if(wd===6){
+  const ch=chFor(d),fin=[];
+  FIN.forEach((m,i)=>{fin.push({t:'work',n:m[0],c:m[1],d:40,ro:i+1,of:4});fin.push({t:'rest',n:'Vaihto',d:20,next:i<3?FIN[i+1][0]:cool[0].n})});
+  return{kind:'sat',ch,warm,cool,parts:[{segs:warm},{ch},{segs:[...fin,...cool]}]};
+ }
+ const pool=MV[pid][wd],j=jakso(d),v=vers(st);
+ const mv=[0,1,2,3].map(i=>pool[(i+j)%5]),order=[0,1,2,3,0,1,2],segs=[...warm];
+ order.forEach((m,i)=>{const x=mv[m];segs.push({t:'work',n:x[v-1],c:x[3],r:!!x[4],d:40,ro:i+1,of:7});segs.push({t:'rest',n:'Vaihto',d:20,next:i<6?mv[order[i+1]][v-1]:cool[0].n})});
+ segs.push(...cool);
+ return{kind:'day',mv,v,warm,cool,parts:[{segs}]};
+}
+
+/* Ääni */
+let AC=null,fiVoice=null;
+function voices(){try{const v=speechSynthesis.getVoices();fiVoice=v.find(x=>/^fi/i.test(x.lang))||null}catch(e){}}
+try{voices();speechSynthesis.onvoiceschanged=voices}catch(e){}
+function audio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}}
+function curSet(){return S?S.set:load(cur||'oliver').set}
+function beep(f,d){if(!AC||!curSet().beep)return;try{const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+function say(txt){if(!curSet().voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fi-FI';if(fiVoice)u.voice=fiVoice;u.rate=1.02;speechSynthesis.speak(u)}catch(e){}}
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+
+/* Grafiikka */
+function star(x,y,r){let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=(x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1)+' '}return`<polygon points="${p}" fill="#f5b800"/>`}
+const mpct=st=>Math.min(100,Object.keys(st.done).length);
+const mus=st=>mpct(st)/20;
+function fig(pid,lv,w,m=0){
+ const p=P[pid],g=p.g,pc=p.col,sk='#f2c6a0',tw=52+m*5,tx=100-tw/2,ls=tx+7,rs=200-ls,lh=62-m*3,rh=138+m*3,aw=12+m*2,lw=13+m*1.4,sw=40+m*3;
+ let s=`<svg viewBox="0 0 200 240" width="${w}" height="${Math.round(w*1.2)}" role="img" aria-label="${p.name}, taso ${lv}, lihasvaihe ${m}">`;
+ if(lv>=7)s+=star(30,50,12)+star(172,42,10)+star(168,112,7);
+ s+=`<ellipse cx="100" cy="226" rx="58" ry="8" fill="#000" opacity=".15"/>`;
+ if(lv>=8)s+=`<g transform="translate(14 170)"><path d="M6 0H30V12Q30 26 18 28Q6 26 6 12Z" fill="#f5b800"/><path d="M6 4H0Q0 14 8 16M30 4H36Q36 14 28 16" stroke="#f5b800" stroke-width="3" fill="none"/><rect x="15" y="28" width="6" height="12" fill="#f5b800"/><rect x="8" y="40" width="20" height="8" rx="2" fill="#b8860b"/></g>`;
+ s+=`<rect x="${97-lw}" y="160" width="${lw}" height="54" rx="5" fill="${sk}"/><rect x="103" y="160" width="${lw}" height="54" rx="5" fill="${sk}"/><rect x="${100-sw/2}" y="140" width="${sw}" height="30" rx="7" fill="#22252b"/>`;
+ const shoe=g==='football'?(lv>=6?'#f5b800':lv>=3?'#ff3b30':'#444'):g==='runner'?(lv>=2?'#1f5bff':'#444'):'#333';
+ s+=`<rect x="78" y="210" width="21" height="10" rx="5" fill="${shoe}"/><rect x="101" y="210" width="21" height="10" rx="5" fill="${shoe}"/>`;
+ if(g==='goalie'&&lv>=4)s+=`<rect x="79" y="156" width="21" height="60" rx="7" fill="#fff" stroke="${pc}" stroke-width="3"/><rect x="100" y="156" width="21" height="60" rx="7" fill="#fff" stroke="${pc}" stroke-width="3"/>`;
+ if(g==='goalie'&&lv>=2)s+=`<path d="M${rh+3} 138L${rh+13} 210L${rh+42} 212" stroke="#8a5a2b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${rh+8} 170L${rh+13} 210" stroke="#8a5a2b" stroke-width="11"/>`;
+ s+=`<path d="M${ls} 98L${lh} 142M${rs} 98L${rh} 142" stroke="${sk}" stroke-width="${aw}" stroke-linecap="round"/>`;
+ if(m>0)s+=`<circle cx="${ls+(lh-ls)*.5}" cy="121" r="${aw*.45+m*.9}" fill="${sk}"/><circle cx="${rs+(rh-rs)*.5}" cy="121" r="${aw*.45+m*.9}" fill="${sk}"/>`;
+ s+=`<path d="M${ls} 96L${ls-9-m} 115M${rs} 96L${rs+9+m} 115" stroke="${pc}" stroke-width="${15+m*2}" stroke-linecap="round"/><rect x="${tx}" y="88" width="${tw}" height="58" rx="14" fill="${pc}"/>`;
+ if(m>=1)s+=`<path d="M${100-tw*.3} 102Q${100-tw*.15} ${108+m} 100 102Q${100+tw*.15} ${108+m} ${100+tw*.3} 102" stroke="#000" stroke-opacity="${Math.min(.22,(m-1)*.06+.04).toFixed(2)}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ if(g==='football'&&lv>=2)s+=`<circle cx="${rh+10}" cy="212" r="11" fill="#fff" stroke="#222" stroke-width="2"/><path d="M${rh+10} 206l5 4-2 6h-6l-2-6z" fill="#222"/>`;
+ if(g==='football'&&lv>=4)s+=`<text x="100" y="130" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="30" fill="#fff">9</text>`;
+ if(g==='football'&&lv>=5)s+=`<rect x="${ls-17-m}" y="110" width="15" height="9" rx="2" fill="#f5b800" transform="rotate(-24 ${ls-10-m} 114)"/>`;
+ if(g==='runner'&&lv>=3)s+=`<rect x="${lh-6}" y="133" width="12" height="10" rx="2" fill="#111"/>`;
+ if(g==='runner'&&lv>=4)s+=`<rect x="84" y="106" width="32" height="24" rx="3" fill="#fff"/><text x="100" y="124" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="17" fill="#111">10</text>`;
+ if(g==='runner'&&lv>=6)s+=`<path d="M92 88L100 104L108 88" stroke="#c0392b" stroke-width="4" fill="none"/><circle cx="100" cy="106" r="8" fill="#f5b800" stroke="#b8860b" stroke-width="2"/>`;
+ if(g==='goalie'&&lv>=5)s+=`<circle cx="${lh-2}" cy="147" r="14" fill="#fff" stroke="${pc}" stroke-width="3"/><rect x="${rh-9}" y="132" width="20" height="26" rx="4" fill="#fff" stroke="${pc}" stroke-width="3"/>`;
+ s+=`<circle cx="100" cy="64" r="21" fill="${sk}"/><path d="M79 60Q80 40 100 40Q120 40 121 60Q112 50 100 52Q88 50 79 60Z" fill="${p.hair}"/>`;
+ const face=`<circle cx="93" cy="66" r="2.2" fill="#222"/><circle cx="107" cy="66" r="2.2" fill="#222"/><path d="M93 74Q100 80 107 74" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+ if(g==='goalie'&&lv>=3){const m=lv>=6?'#f5b800':'#e8edf4';s+=`<path d="M77 66Q77 40 100 40Q123 40 123 66Q123 88 100 90Q77 88 77 66Z" fill="${m}" stroke="${pc}" stroke-width="2"/><rect x="85" y="57" width="30" height="27" rx="6" fill="${sk}"/>${face}<path d="M86 62H114M86 70H114M86 78H114M93 58V84M100 58V86M107 58V84" stroke="#555" stroke-width="2"/>`}
+ else s+=face;
+ if(g==='runner'&&lv>=5)s+=`<path d="M78 58Q80 36 100 36Q120 36 122 58Z" fill="#22252b"/><rect x="77" y="54" width="46" height="8" rx="4" fill="${pc}"/><circle cx="100" cy="34" r="6" fill="${pc}"/>`;
+ return s+'</svg>';
+}
+const FLAME='M30 4C40 18 50 26 50 38A20 20 0 0 1 10 38C10 28 18 22 22 12C24 20 28 22 30 24C32 16 31 10 30 4Z';
+function flame(w,col){return`<svg viewBox="0 0 60 60" width="${w}" height="${w}" aria-hidden="true"><path d="${FLAME}" fill="${col}"/></svg>`}
+function medal(b,on){const lab=b[3],fs=lab.length>3?11:lab.length>2?15:20,fl=b[4];
+ return`<svg viewBox="0 0 60 60" width="56" height="56" aria-hidden="true">${fl?`<path d="${FLAME}" fill="${on?'#ff6a13':'#9a9a9a'}"/>`:`<circle cx="30" cy="30" r="25" fill="${on?'#f5b800':'#9a9a9a'}"/><circle cx="30" cy="30" r="19" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>`}<text x="30" y="${fl?45:36}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="${fs}" fill="#fff">${lab}</text></svg>`}
+const ARW=d=>`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="${d>0?'M8 26H38V12L60 32L38 52V38H8Z':'M56 26H26V12L4 32L26 52V38H56Z'}" fill="#fff"/></svg>`;
+
+/* Näkymät */
+let cur=null,tab='today',S=null,toastT=null;
+function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},3200)}
+function setPc(c){document.documentElement.style.setProperty('--pc',c)}
+
+function route(){
+ const h=location.hash.slice(1);
+ if(P[h]){cur=h;try{localStorage.setItem(K+'last',h)}catch(e){}return prof()}
+ if(h==='profiilit')return picker();
+ let last=null;try{last=localStorage.getItem(K+'last')}catch(e){}
+ if(P[last]){cur=last;return prof()}
+ picker();
+}
+function picker(){
+ setPc('#1f5bff');
+ app.innerHTML=`<section class="pick"><div class="wrap"><h1>Kymppitreeni</h1><p>10 minuuttia kehonpainolla joka päivä. Valitse oma profiilisi.</p></div></section>
+ <div class="wrap">${IDS.map(id=>{const st=load(id),lv=lvlOf(st.xp),s=streak(st.done).cur;return`<a class="pcard" href="#${id}" style="--pc:${P[id].col}"><div><h2>${P[id].name}</h2><p>${P[id].sport}</p><p><b>Taso ${lv}</b> · putki ${s} pv</p></div>${fig(id,lv,104,mus(st))}</a>`}).join('')}
+ <p class="note">Avaa oma profiilisi ja lisää sivu puhelimen kotinäytölle, niin se aukeaa suoraan sinun treeniisi. Putki, tasot ja merkit tallentuvat siihen puhelimeen, jolla treenaat.</p>${canStore?'':'<p class="warn">Tämä selain ei salli tallennusta. Edistyminen häviää, kun sivu suljetaan.</p>'}</div>`;
+}
+function weekStrip(st,sk){
+ const m=monday(today()),t=key(today()),jk=Object.values(sk.jok),f=Object.keys(st.done).sort()[0]||t;
+ return`<div class="week">${[0,1,2,3,4,5,6].map(i=>{const d=addD(m,i),k=key(d);let c='',mk='';
+  if(st.done[k]){c='ok';mk='✓'}else if(jk.includes(k)){c='jk';mk='J'}else if(k<t&&k>f){c=d.getDay()===0?'':'miss';mk=d.getDay()===0?'lepo':'·'}
+  return`<div class="day ${c} ${k===t?'now':''}"><span>${SD[d.getDay()]}</span><b>${mk||'&nbsp;'}</b></div>`}).join('')}</div>`;
+}
+function prof(){
+ const pid=cur,p=P[pid],st=load(pid),lv=lvlOf(st.xp),sk=streak(st.done);
+ setPc(p.col);
+ const tabs=[['today','Tänään'],['hahmo','Hahmo'],['testit','Testit']].concat(pid==='henri'?[['perhe','Perhe']]:[]);
+ if(!tabs.some(t=>t[0]===tab))tab='today';
+ const jw=sk.jok[key(monday(today()))];
+ const body=tab==='today'?todayV(pid,st):tab==='hahmo'?hahmoV(pid,st,sk):tab==='testit'?testV(pid,st):perheV();
+ app.innerHTML=`<header class="top"><div class="wrap"><span class="brand">Kymppitreeni</span><a class="sw" href="#profiilit">Vaihda profiilia</a></div></header>
+ <section class="hero"><div class="wrap"><div class="hrow"><div><h1>${p.name}</h1><p class="sub">${p.sport}</p><p class="lv">Taso ${lv} · ${LN[lv-1]}</p>
+ <div class="streak">${flame(46,'#fff')}<div><b class="big">${sk.cur} pv</b><span>putki</span><small>${jw?'Viikon jokeri käytetty':'Viikon jokeri tallessa'}</small></div></div></div>
+ <div class="hfig">${fig(pid,lv,128,mus(st))}</div></div>${weekStrip(st,sk)}</div></section>
+ <nav class="tabs" aria-label="Näkymät">${tabs.map(t=>`<button data-act="tab" data-v="${t[0]}" aria-current="${t[0]===tab}">${t[1]}</button>`).join('')}</nav>
+ <main class="wrap">${canStore?'':'<p class="warn">Tämä selain ei salli tallennusta. Edistyminen häviää, kun sivu suljetaan.</p>'}${body}</main>`;
+}
+const li=(a,n,c,tag)=>`<div class="li"><i>${a}</i><b>${esc(n)}${tag?`<em class="tag">${tag}</em>`:''}</b><span>${esc(c||'')}</span></div>`;
+function todayV(pid,st){
+ const d=today(),wd=d.getDay(),pl=plan(pid,d),dn=!!st.done[key(d)];
+ const th=(pid==='henri'?THH:TH)[wd];
+ let h=`<div class="card"><p class="eye">${DN[wd]} ${fmtD(d)} · Jakso ${jakso(d)+1}, viikko ${weekIn(d)}/4</p><h2>${th}</h2>${dn?'<p class="done">Päivän treeni tehty ✓</p>':''}
+ <button class="go" data-act="start">${dn?'Tee uudelleen':'Aloita treeni'}</button><p class="note">10 minuuttia · ${st.set.voice||st.set.beep?'ääniohjaus päällä':'äänet pois'}</p></div>`;
+ if(pl.kind==='sun'){
+  h+=`<div class="card"><h3>Venyttely 10 × 1 min</h3>${pl.list.map((m,i)=>li(i+1,m[0],m[1])).join('')}</div>`;
+ }else{
+  h+=`<div class="card"><h3>Lämmittely 2 min</h3>${pl.warm.map((m,i)=>li(i+1,m.n,m.c)).join('')}</div>`;
+  if(pl.kind==='sat'){const b=bestCh(st,pl.ch.id);
+   h+=`<div class="card"><h3>Perhehaaste: ${pl.ch.n}</h3><p>${pl.ch.d}</p><p class="note">${b!==null?`Oma ennätys: ${b} ${pl.ch.u}`:'Ensimmäinen kerta tässä haasteessa'}</p></div>
+   <div class="card"><h3>Loppurykäisy 4 × 40 s</h3>${FIN.map((m,i)=>li(i+1,m[0],m[1])).join('')}</div>`;
+  }else{
+   h+=`<div class="card"><h3>Pääosa 7 kierrosta</h3><p class="note">40 s työtä, 20 s vaihto. Järjestys A B C D A B C. Liikeversio ${pl.v}/3.</p>${pl.mv.map((m,i)=>li('ABCD'[i],m[pl.v-1],m[3],m[4]?'reaktio':'')).join('')}</div>`;
+  }
+  h+=`<div class="card"><h3>Loppuverryttely 1 min</h3>${pl.cool.map((m,i)=>li(i+1,m.n,m.c)).join('')}</div>`;
+ }
+ h+=`<p class="note">Tee liikkeet hyvällä tekniikalla, laatu ennen määrää. Seuraava jakso alkaa ${fmtD(nextJakso(d))}, silloin liikkeet vaihtuvat.</p>`;
+ return h;
+}
+function hahmoV(pid,st,sk){
+ const lv=lvlOf(st.xp),g=P[pid].g,nx=LV[lv],pr=nx!==undefined?Math.round((st.xp-LV[lv-1])/(nx-LV[lv-1])*100):100,s=stats(st),nb=Object.keys(st.badges).length;
+ let h=`<div class="card" style="text-align:center">${fig(pid,lv,200,mus(st))}<h2>${LN[lv-1]}</h2><p><b>Taso ${lv}</b> · ${st.xp} XP</p><div class="bar"><i style="width:${pr}%"></i></div>
+ <p class="note">${nx!==undefined?`Seuraava taso ${nx} XP. Tasolla ${lv+1} saat: ${GEAR[g][lv+1]}`:'Huipulla! Kaikki varusteet kerätty.'}</p><p style="margin-top:12px"><b>Lihakset ${mpct(st)} %</b></p><div class="bar"><i style="width:${mpct(st)}%"></i></div><p class="note">${mpct(st)<100?'Jokainen treeni kasvattaa lihaksia 1 %. Kasvu näkyy pikkuhiljaa.':'Täysi voima saavutettu!'}</p></div>
+ <div class="card"><h3>Varusteet</h3><div class="gear">${[2,3,4,5,6,7,8].map(l=>`<div class="${lv>=l?'':'off'}">${lv>=l?'✓':'Taso '+l}: ${GEAR[g][l]}</div>`).join('')}</div>
+ <p class="note">Taso 3 avaa liikkeiden version 2 ja taso 5 version 3.</p></div>
+ <div class="card"><h3>Tilastot</h3><div class="stats"><div class="stat"><b>${s.n}</b><span>treeniä</span></div><div class="stat"><b>${sk.cur} pv</b><span>nykyinen putki</span></div><div class="stat"><b>${s.best} pv</b><span>pisin putki</span></div><div class="stat"><b>${s.n*10}</b><span>treeniminuuttia</span></div></div></div>
+ <div class="card"><h3>Merkit ${nb}/${BD.length}</h3><div class="badges">${BD.map(b=>{const on=!!st.badges[b[0]];return`<div class="bd ${on?'':'off'}">${medal(b,on)}<div><b>${b[1]}</b><small>${b[2]}</small></div></div>`}).join('')}</div></div>
+ <div class="card"><h3>XP:n ansaitseminen</h3><p class="note">Päivän treeni 20 XP · putkibonus 2 XP putkipäivää kohti, enintään 20 · perhehaaste 10 · kuukausitesti 50 · ennätys 10 · merkki 15. Lihakset kasvavat 1 % jokaisesta treenistä, täyteen voimaan 100 treenillä. Viikossa yksi väliin jäänyt päivä ei katkaise putkea, ja sunnuntai on vapaapäivä.</p></div>
+ <div class="card"><h3>Asetukset</h3>
+ <div class="row2"><button data-act="voice" aria-pressed="${st.set.voice}">Puhe: ${st.set.voice?'päällä':'pois'}</button><button data-act="beep" aria-pressed="${st.set.beep}">Piippaukset: ${st.set.beep?'päällä':'pois'}</button></div>
+ <label class="lab" for="lvlsel">Liikkeiden vaikeustaso</label><select id="lvlsel">${[['auto','Automaattinen tason mukaan'],['1','Versio 1, helpoin'],['2','Versio 2'],['3','Versio 3, vaikein']].map(o=>`<option value="${o[0]}" ${st.set.lvl===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+ <button class="wide" style="margin-top:10px" data-act="testvoice">Kokeile puhetta</button>
+ <label class="lab" for="bk">Varmuuskopio</label><textarea id="bk" rows="3" placeholder="Liitä varmuuskopiokoodi tähän palauttaaksesi"></textarea>
+ <div class="row2" style="margin-top:8px"><button data-act="bcopy">Kopioi varmuuskopio</button><button data-act="brest">Palauta koodista</button></div>
+ <p class="note">Tiedot ovat vain tässä puhelimessa. Ota varmuuskopio ennen selaimen tietojen tyhjentämistä tai puhelimen vaihtoa.</p>
+ <button class="wide" data-act="reset" style="margin-top:6px">Nollaa profiili</button></div>`;
+ return h;
+}
+function testV(pid,st){
+ const d=today(),mk=mkey(d),T=TESTS.concat([TX[pid]]),curT=st.tests[mk]||{},months=Object.keys(st.tests).sort();
+ const prev=id=>{let b=null,l=null;months.forEach(m=>{const v=st.tests[m][id];if(v!=null&&m!==mk){l=v;if(b===null||v>b)b=v}});return{b,l}};
+ let h=`<div class="card"><p class="eye">Kuukausitesti</p><h2>${MN[d.getMonth()]} ${d.getFullYear()}</h2><p>${st.tests[mk]?'Tämän kuun testi on tehty ✓ Voit vielä korjata tuloksia.':'Tee kerran kuussa ja seuraa kehitystä. Ensimmäinen tallennus kuukaudessa antaa 50 XP.'}</p>
+ <p class="note">Tee punnerrukset joka kerta samalla tavalla, polvilta tai varpailta.</p>
+ ${T.map(t=>{const pv=prev(t[0]);return`<div class="tr"><label for="t-${t[0]}"><b>${t[1]}</b><small>${pv.b!==null?`Ennätys ${pv.b} ${t[2]} · viimeksi ${pv.l} ${t[2]}`:'Ei aiempaa tulosta'}</small></label><input id="t-${t[0]}" type="number" inputmode="numeric" min="0" placeholder="${t[2]}" value="${curT[t[0]]??''}">${t[3]?`<button data-act="meas" data-id="${t[0]}" data-m="${t[3]}" data-n="${t[1]}">${t[3]==='sw'?'Mittaa sekuntikellolla':`Käynnistä ${t[3]} s ajastin`}</button>`:''}</div>`}).join('')}
+ <button class="go" data-act="tsave">Tallenna tulokset</button></div>`;
+ if(months.length){
+  const last=months.slice(-6);
+  h+=`<div class="card hist"><h3>Kehitys</h3>${T.map(t=>{const vals=last.map(m=>st.tests[m][t[0]]).filter(v=>v!=null);if(!vals.length)return'';const mx=Math.max(...vals,1);
+   return`<p><b>${t[1]}</b></p>${last.map(m=>{const v=st.tests[m][t[0]];if(v==null)return'';const a=m.split('-');return`<div class="hb"><span>${MN[+a[1]-1].slice(0,4)} ${a[0].slice(2)}</span><div><i style="width:${Math.round(v/mx*100)}%"></i></div><b>${v} ${t[2]}</b></div>`}).join('')}`}).join('')}</div>`;
+ }
+ return h;
+}
+function perheV(){
+ const F=loadF(),t=key(today()),cnt=Object.keys(F.tog).filter(k=>k>=F.start).length,pr=Math.min(100,Math.round(cnt/F.goal*100)),done=cnt>=F.goal,togT=!!F.tog[t];
+ const sat=addD(monday(today()),5),sk=key(sat),ch=chFor(sat),r=F.res[sk]||{},hs=load('henri').ch[sk];
+ const val=id=>r[id]!=null?r[id]:(id==='henri'&&hs?hs.v:'');
+ const stand=IDS.filter(id=>r[id]!=null).map(id=>({id,v:r[id],s:r[id]*F.k[id]})).sort((a,b)=>b.s-a.s);
+ const hist=Object.keys(F.res).sort().reverse().slice(0,8),wins={oliver:0,oskar:0,henri:0};
+ Object.values(F.res).forEach(x=>{let w=null,ws=-1;IDS.forEach(id=>{if(x[id]!=null&&x[id]*(x.k?x.k[id]:F.k[id])>ws){ws=x[id]*(x.k?x.k[id]:F.k[id]);w=id}});if(w)wins[w]++});
+ return`<div class="card"><p class="eye">Perheen yhteistavoite</p><h2>${cnt} / ${F.goal} yhteistä treeniä</h2><div class="bar"><i style="width:${pr}%"></i></div>
+ <p>${F.reward?`Palkinto: <b>${esc(F.reward)}</b>`:'Lisää alle palkinto, josta sovitte yhdessä.'}</p>
+ ${done?`<p class="done">Tavoite saavutettu!</p><button class="wide" data-act="fnew">Aloita uusi tavoite huomisesta</button>`:`<button class="go" data-act="ftog">${togT?'Peru tämän päivän merkintä':'Treenasimme tänään yhdessä'}</button>`}
+ <div class="row2" style="margin-top:10px"><div><label class="lab" for="fg">Tavoite</label><input id="fg" type="number" min="1" inputmode="numeric" value="${F.goal}"></div><div><label class="lab" for="fr">Palkinto</label><input id="fr" type="text" maxlength="60" value="${esc(F.reward)}" placeholder="Leffailta"></div></div>
+ <button class="wide" style="margin-top:8px" data-act="fsave">Tallenna tavoite</button>
+ <p class="note">Poikien puhelimet eivät näe tätä näkymää, joten yhteiset treenit ja haasteiden tulokset kirjataan tänne.</p></div>
+ <div class="card"><p class="eye">Lauantai ${fmtD(sat)}</p><h2>${ch.n}</h2><p>${ch.d}</p>
+ <div class="row2">${IDS.map(id=>`<div><label class="lab" for="r-${id}">${P[id].name} (${ch.u})</label><input id="r-${id}" type="number" min="0" inputmode="numeric" value="${val(id)}"></div><div><label class="lab" for="k-${id}">Tasoituskerroin</label><input id="k-${id}" type="number" min="0.1" step="0.05" inputmode="decimal" value="${F.k[id]}"></div>`).join('')}</div>
+ <button class="go" data-act="chsave">Tallenna tulokset</button>
+ ${stand.length?`<h3 style="margin-top:14px">Tulokset</h3>${stand.map((x,i)=>`<div class="stand"><b>${i+1}.</b><span>${P[x.id].name}${i===0?'<em class="tag">voittaja</em>':''}</span><span>${x.v} ${ch.u} → ${Math.round(x.s*10)/10} p</span></div>`).join('')}`:''}
+ <p class="note">Tulos kerrotaan tasoituskertoimella. Säädä kertoimia, jos kisat eivät ole tasaisia.</p></div>
+ <div class="card"><h3>Haastevoitot</h3><div class="stats">${IDS.map(id=>`<div class="stat"><b>${wins[id]}</b><span>${P[id].name}</span></div>`).join('')}</div>
+ ${hist.length?hist.map(k=>{const x=F.res[k],c=CH.find(c=>c.id===x.id)||ch;return`<p class="note">${fmtD(parseK(k))} ${c.n}: ${IDS.filter(id=>x[id]!=null).map(id=>`${P[id].name} ${x[id]}`).join(', ')}</p>`}).join(''):''}</div>`;
+}
+
+/* Treenin ajo */
+function lockOn(){document.body.classList.add('lock')}
+function lockOff(){document.body.classList.remove('lock');layer.innerHTML=''}
+function startRun(){
+ audio();const pid=cur,st=load(pid),pl=plan(pid,today());
+ const first=pl.parts[0].segs;pl.parts[0].segs=[{t:'ready',n:'Valmiina',d:5,next:first[0].n},...first];
+ S={pid,pl,set:st.set,pi:-1,chRes:null,wl:null,stopArm:false};
+ try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{if(S)S.wl=w}).catch(()=>{})}catch(e){}
+ say('Valmiina');
+ nextPart();
+}
+function nextPart(){
+ clearInterval(S.iv);clearInterval(S.cw);
+ S.pi++;const p=S.pl.parts[S.pi];
+ if(!p)return finishRun();
+ if(p.ch)return chView(p.ch);
+ S.segs=p.segs;S.ends=[];let t=0;p.segs.forEach(s=>{t+=s.d;S.ends.push(t)});S.total=t;
+ S.t0=Date.now();S.pz=0;S.idx=-1;S.lb=-1;S.aAt=0;
+ runView();S.iv=setInterval(tick,150);tick();
+}
+function runView(){
+ lockOn();
+ layer.innerHTML=`<section class="run" id="run" aria-live="polite"><div class="rtop"><span id="rph"></span><span id="rround"></span></div><div class="rbar"><i id="rprog"></i></div>
+ <div class="rmid"><div id="rname" class="big"></div><div id="rcue"></div><div class="arrow" id="rarrow"></div><div id="rsec" class="big"></div></div>
+ <div id="rnext"></div><div class="rbtns"><button data-act="pause" id="bpause">Tauko</button><button data-act="skip">Ohita</button><button data-act="stop" id="bstop">Lopeta</button></div></section>`;
+}
+const PH={ready:'Valmistaudu',warm:'Lämmittely',work:'Työ',rest:'Vaihto',cool:'Loppuverryttely',str:'Venyttely'};
+function enter(sg,i){
+ const rest=sg.t==='rest'||sg.t==='ready';
+ $('#run').classList.toggle('rest',rest);
+ $('#rph').textContent=sg.t==='rest'?'Vaihto, seuraavaksi':PH[sg.t];
+ $('#rround').textContent=sg.ro?`Kierros ${sg.ro}/${sg.of}`:(sg.t==='str'?`${i+1}/10`:'');
+ $('#rname').textContent=rest?sg.next:sg.n;
+ $('#rcue').textContent=sg.t==='ready'?'Treeni alkaa':(sg.t==='rest'?'':(sg.c||''));
+ const nx=sg.t==='rest'||sg.t==='ready'?'':(S.segs[i+1]?(S.segs[i+1].t==='rest'?S.segs[i+1].next:S.segs[i+1].n):'');
+ $('#rnext').textContent=nx?'Seuraavaksi: '+nx:'';
+ $('#rarrow').innerHTML='';
+ const prevT=i>0?S.segs[i-1].t:'';
+ if(sg.t==='ready'){}
+ else if(sg.t==='rest'){beep(520,.25);say('Vaihto. Seuraavaksi '+sg.next)}
+ else if(sg.t==='work'){beep(990,.35);say(sg.n)}
+ else{beep(880,.2);say((sg.t==='warm'&&prevT==='ready'?'Lämmittely. ':sg.t==='cool'&&prevT!=='cool'?'Loppuverryttely. ':'')+sg.n)}
+}
+function tick(){
+ if(!S||S.pz||!S.segs)return;
+ const el=(Date.now()-S.t0)/1000;
+ if(el>=S.total){nextPart();return}
+ const i=S.ends.findIndex(e=>el<e),sg=S.segs[i];
+ if(i!==S.idx){S.idx=i;S.lb=-1;enter(sg,i)}
+ const sec=Math.ceil(S.ends[i]-el);
+ $('#rsec').textContent=sec;
+ $('#rprog').style.width=Math.min(100,el/S.total*100)+'%';
+ if(sec<=3&&sec!==S.lb){S.lb=sec;beep(660,.12)}
+ if(sg.t==='work'&&sg.r&&Date.now()>=S.aAt){const dir=Math.random()<.5?-1:1;$('#rarrow').innerHTML=(dir<0?ARW(-1)+'VASEN':'OIKEA'+ARW(1));S.aAt=Date.now()+1200+Math.random()*1300}
+}
+function pauseRun(){
+ if(!S||!S.segs)return;
+ if(S.pz){S.t0+=Date.now()-S.pz;S.pz=0;$('#bpause').textContent='Tauko'}
+ else{S.pz=Date.now();$('#bpause').textContent='Jatka';hush()}
+}
+function skipRun(){
+ if(!S||!S.segs||S.idx<0)return;
+ const now=S.pz||Date.now(),el=(now-S.t0)/1000;
+ S.t0-=Math.max(0,(S.ends[S.idx]-el))*1000+50;
+ if(S.pz){S.pz=0;$('#bpause').textContent='Tauko'}
+ tick();
+}
+function stopRun(){
+ if(!S)return;
+ if(!S.stopArm){S.stopArm=true;const b=$('#bstop')||$('#cstop');if(b)b.textContent='Varmasti?';setTimeout(()=>{if(S){S.stopArm=false;const b2=$('#bstop')||$('#cstop');if(b2)b2.textContent='Lopeta'}},3000);return}
+ clearInterval(S.iv);clearInterval(S.cw);hush();try{S.wl&&S.wl.release()}catch(e){}
+ S=null;lockOff();toast('Treeni keskeytettiin, sitä ei merkitty tehdyksi');
+}
+
+/* Perhehaaste treenin keskellä */
+function chView(ch){
+ lockOn();const st=load(S.pid),b=bestCh(st,ch.id);
+ S.segs=null;S.ch=ch;S.cv=0;S.cRun=false;
+ layer.innerHTML=`<section class="run" id="run"><div class="rtop"><span>Perhehaaste</span><span>${ch.u==='s'?'Sekuntikello':'60 s'}</span></div>
+ <div class="rmid"><div class="big" style="font-size:clamp(34px,9vw,56px)">${ch.n}</div><div id="rcue">${ch.d}</div><div id="rsec" class="big">${ch.m==='sw'?'0':'60'}</div>
+ <div class="cb"><button class="w" data-act="cgo" id="cgo">Aloita</button><label for="cin">Tulos (${ch.u})</label><input id="cin" type="number" inputmode="numeric" min="0"><p style="margin:0">${b!==null?`Oma ennätys ${b} ${ch.u}`:'Ensimmäinen kerta'}</p></div></div>
+ <div class="rbtns"><button data-act="cnext">Tallenna ja jatka</button><button data-act="cskip">Ohita haaste</button><button data-act="stop" id="cstop">Lopeta</button></div></section>`;
+ say(ch.n+'. '+ch.d);
+}
+function chGo(){
+ const ch=S.ch,btn=$('#cgo');
+ if(ch.m==='sw'){
+  if(!S.cRun){S.cRun=true;S.cs=Date.now();btn.textContent='Pysäytä';beep(990,.35);say('Nyt!');S.cw=setInterval(()=>{$('#rsec').textContent=Math.floor((Date.now()-S.cs)/1000)},200)}
+  else{clearInterval(S.cw);S.cRun=false;const v=Math.floor((Date.now()-S.cs)/1000);$('#rsec').textContent=v;$('#cin').value=v;btn.textContent='Uusi yritys';beep(520,.4)}
+ }else{
+  if(S.cRun)return;S.cRun=true;btn.textContent='Käynnissä';const end=Date.now()+ch.m*1000;let lb=-1;beep(990,.35);say('Nyt!');
+  S.cw=setInterval(()=>{const r=Math.ceil((end-Date.now())/1000);$('#rsec').textContent=Math.max(0,r);if(r<=3&&r>0&&r!==lb){lb=r;beep(660,.12)}
+   if(r<=0){clearInterval(S.cw);S.cRun=false;beep(440,.6);say('Aika! Kirjaa tuloksesi.');btn.textContent='Uudestaan';$('#cin').focus()}},150);
+ }
+}
+function chNext(skip){
+ if(!skip){const v=Math.round(+$('#cin').value);if(!(v>0)){toast('Kirjaa ensin tulos tai ohita haaste');return}S.chRes={id:S.ch.id,n:S.ch.n,u:S.ch.u,v}}
+ clearInterval(S.cw);S.cRun=false;nextPart();
+}
+
+/* Valmis */
+function finishRun(){
+ clearInterval(S.iv);try{S.wl&&S.wl.release()}catch(e){}
+ const pid=S.pid,st=load(pid),k=key(today()),before=lvlOf(st.xp),bv=vers(st),mb=mpct(st),out=[];
+ if(S.chRes){const prev=bestCh(st,S.chRes.id);st.ch[k]=S.chRes;if(prev!==null&&S.chRes.v>prev)out.push(['Uusi haaste-ennätys',10])}
+ if(!st.done[k]){
+  st.done[k]={h:new Date().getHours()};out.push(['Päivän treeni',20]);
+  const c=streak(st.done).cur;if(c>1)out.push([`Putkibonus, ${c} pv`,Math.min(2*c,20)]);
+  if(S.pl.kind==='sat'&&S.chRes)out.push(['Perhehaaste',10]);
+ }else out.push(['Uusinta, ei lisäpisteitä',0]);
+ out.forEach(o=>st.xp+=o[1]);
+ awardBadges(st,out);
+ save(pid,st);S=null;hush();say('Hienoa! Treeni valmis.');beep(990,.2);setTimeout(()=>beep(1320,.35),220);
+ const after=lvlOf(st.xp),g=P[pid].g,sk=streak(st.done),tot=out.reduce((a,o)=>a+o[1],0);
+ let lvup='';
+ if(after>before){const ns=[];for(let l=before+1;l<=after;l++)ns.push(GEAR[g][l]);lvup=`<div class="card" style="text-align:center">${fig(pid,after,170,mus(st))}<h2>Taso ${after}: ${LN[after-1]}</h2><p>Uusi varuste: <b>${ns.join(', ')}</b></p>${st.set.lvl==='auto'&&vers(st)>bv?'<p class="done">Uudet vaikeammat liikeversiot avautuivat!</p>':''}</div>`}
+ const ma=mpct(st),musl=ma>mb?`<p style="margin:4px 0 12px">Lihakset kasvoivat: ${mb} % → ${ma} %</p>`:'';
+ lockOn();
+ layer.innerHTML=`<section class="run" style="overflow:auto;display:block"><div class="wrap" style="padding:10px 0 30px;color:#fff">
+ <h1 style="font-size:56px;margin-top:20px">Treeni valmis!</h1><p class="big" style="font-size:40px">+${tot} XP</p>
+ <div style="display:flex;gap:10px;align-items:center;margin:12px 0">${flame(56,'#fff')}<div><b class="big" style="font-size:40px">${sk.cur} pv</b><div>putki</div></div></div>${musl}
+ <div class="card" style="color:var(--ink)">${out.map(o=>`<div class="stand"><span></span><span>${esc(o[0])}</span><b>+${o[1]}</b></div>`).join('')}</div>
+ ${lvup?`<div style="color:var(--ink)">${lvup}</div>`:''}
+ <button class="go" style="background:#fff;color:#111" data-act="back">Takaisin</button></div></section>`;
+}
+
+/* Mittaustyökalu testeille */
+let M=null;
+function measOpen(id,m,n){
+ audio();M={id,m:m==='sw'?'sw':+m,run:false};
+ layer.innerHTML=`<div class="ov" role="dialog" aria-modal="true" aria-label="${esc(n)}"><div class="ovb"><h3>${esc(n)}</h3><div class="big" id="mv">${M.m==='sw'?'0':M.m}</div><button class="pri" data-act="mgo" id="mgo">Aloita</button><button data-act="mx">Sulje</button></div></div>`;
+ lockOn();
+}
+function measGo(){
+ const b=$('#mgo');
+ if(M.m==='sw'){
+  if(!M.run){M.run=true;M.s=Date.now();b.textContent='Pysäytä ja kirjaa';beep(990,.3);M.iv=setInterval(()=>{$('#mv').textContent=Math.floor((Date.now()-M.s)/1000)},200)}
+  else{clearInterval(M.iv);const v=Math.floor((Date.now()-M.s)/1000);beep(520,.4);const inp=$('#t-'+M.id);if(inp)inp.value=v;measClose()}
+ }else{
+  if(M.run)return;M.run=true;b.textContent='Käynnissä';const end=Date.now()+M.m*1000;let lb=-1;beep(990,.3);
+  M.iv=setInterval(()=>{const r=Math.ceil((end-Date.now())/1000);$('#mv').textContent=Math.max(0,r);if(r<=3&&r>0&&r!==lb){lb=r;beep(660,.12)}
+   if(r<=0){clearInterval(M.iv);beep(440,.6);const id=M.id;measClose();const inp=$('#t-'+id);if(inp)inp.focus();toast('Aika! Kirjaa toistot')}},150);
+ }
+}
+function measClose(){if(M)clearInterval(M.iv);M=null;lockOff()}
+
+/* Toiminnot */
+const A={
+ tab:b=>{tab=b.dataset.v;prof();window.scrollTo(0,0)},
+ start:()=>startRun(),
+ pause:()=>pauseRun(),skip:()=>skipRun(),stop:()=>stopRun(),
+ cgo:()=>chGo(),cnext:()=>chNext(false),cskip:()=>chNext(true),
+ back:()=>{lockOff();prof();window.scrollTo(0,0)},
+ voice:()=>{const st=load(cur);st.set.voice=!st.set.voice;save(cur,st);prof()},
+ beep:()=>{const st=load(cur);st.set.beep=!st.set.beep;save(cur,st);prof()},
+ testvoice:()=>{audio();beep(880,.2);const st=load(cur);if(!st.set.voice){toast('Puhe on pois päältä');return}say('Hei '+P[cur].name+'! Kymppitreeni alkaa.');if(!fiVoice)toast('Suomenkielistä ääntä ei löytynyt, puhelin käyttää oletusääntä')},
+ bcopy:()=>{const st=load(cur),o={pid:cur,st};if(cur==='henri')o.f=loadF();const code=btoa(unescape(encodeURIComponent(JSON.stringify(o))));const ta=$('#bk');ta.value=code;ta.select();
+  try{navigator.clipboard.writeText(code).then(()=>toast('Varmuuskopio kopioitu'),()=>toast('Koodi näkyy kentässä, kopioi se talteen'))}catch(e){toast('Koodi näkyy kentässä, kopioi se talteen')}},
+ brest:()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#bk').value.trim()))));if(!o||o.pid!==cur||!o.st||typeof o.st.done!=='object')throw 0;save(cur,o.st);if(o.f&&cur==='henri')saveF(o.f);toast('Varmuuskopio palautettu');prof()}catch(e){toast('Koodi ei kelpaa tälle profiilille')}},
+ reset:b=>{if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Paina uudelleen nollataksesi kaiken';setTimeout(()=>{b.dataset.arm='';b.textContent='Nollaa profiili'},3500);return}save(cur,DEF());toast('Profiili nollattu');tab='today';prof()},
+ meas:b=>measOpen(b.dataset.id,b.dataset.m,b.dataset.n),
+ mgo:()=>measGo(),mx:()=>measClose(),
+ tsave:()=>{
+  const st=load(cur),mk=mkey(today()),T=TESTS.concat([TX[cur]]),vals={};
+  T.forEach(t=>{const v=$('#t-'+t[0]).value;if(v!==''&&+v>=0)vals[t[0]]=Math.round(+v)});
+  if(!Object.keys(vals).length){toast('Kirjaa ainakin yksi tulos');return}
+  const isNew=!st.tests[mk],out=[];let pb=0;
+  T.forEach(t=>{if(vals[t[0]]==null)return;let b=null;Object.keys(st.tests).forEach(m=>{if(m===mk)return;const v=st.tests[m][t[0]];if(v!=null&&(b===null||v>b))b=v});const old=(st.tests[mk]||{})[t[0]];if(b!==null&&vals[t[0]]>b&&!(old!=null&&old>b))pb++});
+  st.tests[mk]={...(st.tests[mk]||{}),...vals};
+  if(isNew)out.push(['Kuukausitesti',50]);if(pb){out.push(['Ennätykset',pb*10]);st.pb=true}
+  out.forEach(o=>st.xp+=o[1]);awardBadges(st,out);save(cur,st);
+  const tot=out.reduce((a,o)=>a+o[1],0);toast(tot?`Tallennettu, +${tot} XP${pb?`, ${pb} ennätystä`:''}`:'Tulokset päivitetty');prof();
+ },
+ ftog:()=>{const F=loadF(),t=key(today());if(F.tog[t])delete F.tog[t];else F.tog[t]=1;saveF(F);prof()},
+ fsave:()=>{const F=loadF(),g=Math.round(+$('#fg').value);if(!(g>0)){toast('Anna tavoitteeksi vähintään 1');return}F.goal=g;F.reward=$('#fr').value.trim().slice(0,60);saveF(F);toast('Tavoite tallennettu');prof()},
+ fnew:()=>{const F=loadF();F.start=key(addD(today(),1));saveF(F);toast('Uusi tavoite alkaa huomenna');prof()},
+ chsave:()=>{const F=loadF(),sat=addD(monday(today()),5),sk=key(sat),r={id:chFor(sat).id,k:{}};let any=false;
+  IDS.forEach(id=>{const v=$('#r-'+id).value,kv=+$('#k-'+id).value;if(kv>0)F.k[id]=kv;r.k[id]=F.k[id];if(v!==''&&+v>=0){r[id]=Math.round(+v);any=true}});
+  if(!any){toast('Kirjaa ainakin yksi tulos');return}F.res[sk]=r;saveF(F);toast('Haasteen tulokset tallennettu');prof()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!A[b.dataset.act])return;e.preventDefault();A[b.dataset.act](b)});
+document.addEventListener('change',e=>{if(e.target.id==='lvlsel'){const st=load(cur);st.set.lvl=e.target.value;save(cur,st);prof()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S&&S.segs&&!S.pz){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{if(S)S.wl=w}).catch(()=>{})}catch(e){}tick()}});
+window.addEventListener('hashchange',()=>{if(S||M)return;tab='today';route();window.scrollTo(0,0)});
+route();
+}
+</script>
+</body>
+</html>
