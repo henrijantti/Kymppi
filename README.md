@@ -1,6 +1,6 @@
 # Kymppitreeni
 
-Perheen 10 minuutin kehonpainotreeni puhelimeen. Yksi HTML-tiedosto, ei riippuvuuksia eikä palvelinta.
+Perheen 10 minuutin kehonpainotreeni puhelimeen. Yksi HTML-tiedosto, ei riippuvuuksia eikä palvelinta. Fontit, kuvakkeet, hahmot ja äänet ovat tiedoston sisällä, joten äppi toimii ladattuna myös ilman verkkoa.
 
 ## Profiilit
 
@@ -20,10 +20,23 @@ Perheen 10 minuutin kehonpainotreeni puhelimeen. Yksi HTML-tiedosto, ei riippuvu
 ## Pelillistäminen
 
 - Päiväputki ja viikon jokeripäivä, sunnuntai ei katkaise putkea
-- XP ja 8 tasoa, oman lajin hahmo saa varusteita tasoista
+- XP ja 8 tasoa, oman lajin hahmo saa varusteita tasoista ja tuulettaa tason noustessa
 - Lihakset kasvavat 1 % jokaisesta treenistä, täyteen 100 treenillä
+- Hahmoa voi muokata: iho, hiukset, hiusten väri, peliasun väri ja numero
+- Keräilykortit avautuvat tasoilla 2, 4, 6 ja 8
+- Treenin lopussa juhla: XP-laskuri, konfetti, fanfaari ja uudet merkit
 - 15 merkkiä, kuukausitesti ennätyksineen, lauantain perhehaaste
 - Perhe-välilehti (vain Henri): yhteistavoite, palkinto ja haastetulokset tasoituskertoimilla
+
+## Äänet
+
+- Suomenkielinen puheohjaus puhelimen omalla äänellä
+- Lajin oma merkkiääni työn alkuun: summeri (Oliver), tuomarin pilli (Oskar), lähtöpiippaus (Henri)
+- Kaikki äänet syntetisoidaan selaimessa (Web Audio), ei äänitiedostoja
+
+## Design system
+
+Ulkoasun säännöt ovat Kymppitreeni-design systemissä: https://claude.ai/artifact/TCwxp15YxSnN74hZBhGUs3
 
 ## Tallennus
 
