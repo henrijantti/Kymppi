@@ -9,6 +9,7 @@ Perheen 10 minuutin kehonpainotreeni puhelimeen. Yksi HTML-tiedosto, ei riippuvu
 | Oliver | Jääkiekkomaalivahti: lonkat, sivuttaisliike, reaktio | `#oliver` |
 | Oskar | Jalkapallo: tasapaino, laskeutumiset, nopeus | `#oskar` |
 | Henri | Liikkuvuus ja kestävyys, palauttava | `#henri` |
+| Ida | Eläinleikit aikuisen kanssa, noin 6 min | `#ida` |
 
 ## Treenin rakenne
 
@@ -17,7 +18,12 @@ Perheen 10 minuutin kehonpainotreeni puhelimeen. Yksi HTML-tiedosto, ei riippuvu
 - Liikkeet vaihtuvat 4 viikon jaksoissa (jakso 1 alkoi 14.12.2026)
 - Liikeversio 2 avautuu tasolla 3 ja versio 3 tasolla 5
 
-## Pelillistäminen
+## Idan leikit
+
+- 1 min lämmittely, 5 × (30 s leikki + 30 s huilaus), 30 s loppu, eri leikit joka päivä
+- Jokaisesta leikistä tarra Tarrat-välilehdelle. Ei XP:tä, tasoja, testejä eikä putkea
+
+## Pelillistäminen (Oliver, Oskar, Henri)
 
 - Päiväputki ja viikon jokeripäivä, sunnuntai ei katkaise putkea
 - XP ja 8 tasoa, oman lajin hahmo saa varusteita tasoista ja tuulettaa tason noustessa
