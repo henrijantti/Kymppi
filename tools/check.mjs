@@ -1,6 +1,6 @@
 // Smoke test for index.html. Run: node tools/check.mjs   (about 15 s)
 // Opens every profile and tab at phone size, light and dark, starts a workout, and proves progress survives a reload.
-// Screenshots land in tools/shots/ (gitignored). Exit code 1 on any failure.
+// WIDTH=360 tries a narrower phone. Screenshots land in tools/shots/ (gitignored). Exit code 1 on any failure.
 // Needs Playwright: found in this project, globally, or in $PLAYWRIGHT_DIR.
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -29,12 +29,13 @@ mkdirSync(shots, { recursive: true });
 
 process.on('unhandledRejection', e => { console.log('FAIL', String(e.message || e).split('\n')[0]); process.exit(1); });
 process.on('uncaughtException', e => { console.log('FAIL the app stopped responding:', String(e.message || e).split('\n')[0]); process.exit(1); });
+const WIDTH = Number(process.env.WIDTH || 390);
 const fails = [];
 const fail = m => { fails.push(m); console.log('FAIL', m); };
 const browser = await chromium.launch();
 
 async function open(hash, scheme) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, isMobile: true, hasTouch: true });
+  const ctx = await browser.newContext({ viewport: { width: WIDTH, height: 844 }, colorScheme: scheme, isMobile: true, hasTouch: true });
   ctx.setDefaultTimeout(5000);
   const page = await ctx.newPage();
   const at = `${hash || 'start'} ${scheme}`;
@@ -50,6 +51,11 @@ async function open(hash, scheme) {
   return { ctx, page, at };
 }
 
+// Buttons that stick out past the screen edge don't widen the page, so they are looked for one by one.
+const cutOff = page => page.evaluate(() => [...document.querySelectorAll('button,a,input,select')].filter(e => {
+  const r = e.getBoundingClientRect();
+  return r.width && (r.left < -0.5 || r.right > innerWidth + 0.5);
+}).map(e => (e.textContent || e.id || e.tagName).trim().slice(0, 30)));
 const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
 // Profiles come from the start page, so a new one is checked without editing this file.
@@ -67,6 +73,8 @@ for (const pid of profiles) for (const scheme of ['light', 'dark']) {
     await page.click(`[data-act="tab"][data-v="${t}"]`);
     const over = await overflow(page);
     if (over > 0) fail(`${at}, tab ${t}: page is ${over} px wider than the phone`);
+    const cut = await cutOff(page);
+    if (cut.length) fail(`${at}, tab ${t}: cut off at the screen edge: ${cut.join(', ')}`);
     await page.screenshot({ path: path.join(shots, `${pid}-${t}-${scheme}.png`), fullPage: true });
   }
   if (scheme === 'light') {
